@@ -1,4 +1,6 @@
+
 #include <Arduino.h>
+int fsrPin=Ao;
 #include <Wire.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
@@ -22,9 +24,13 @@ void setup() {
     display.println("OLED with I2C");
     display.println("Hello World");
     display.display();
+    Serial.begin(9600);
 }
 
 void loop() {
     // write your code here
+    int fsrValue=analogRead(fsrPin);
+    Serial.println(fsrValue);
+    delay(500);
 
 }
